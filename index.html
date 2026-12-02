@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مطبعة سجاد الربيعي | طباعة ستيكرات على قياسك</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* ===== إعدادات سهلة التعديل: الألوان ===== */
+:root,[data-theme="navy"]{--navy:#121f34;--ink:#1b2a42;--paper:#f6f8fb;--line:#d9e0ea;--accent:#ff5a7a;--accent2:#ffd24a;--card:#fff;--on-navy:#fff}
+/* ===== مودات الألوان: تقدر تضيف مود جديد بنسخ سطر ===== */
+[data-theme="ocean"]{--navy:#0b3c5d;--ink:#12324a;--paper:#eef6fa;--line:#cfe0ea;--accent:#1d9bd1;--accent2:#7fe0c3;--card:#fff;--on-navy:#fff}
+[data-theme="forest"]{--navy:#1f3d2b;--ink:#1d3326;--paper:#f3f7f1;--line:#d3e0d0;--accent:#e8833a;--accent2:#f2d16b;--card:#fff;--on-navy:#fff}
+[data-theme="royal"]{--navy:#3b1c63;--ink:#2a1647;--paper:#f7f3fc;--line:#e0d4f0;--accent:#ff4fa3;--accent2:#ffd24a;--card:#fff;--on-navy:#fff}
+[data-theme="sun"]{--navy:#ffb703;--ink:#2b2100;--paper:#fffaf0;--line:#f0e2bd;--accent:#d62828;--accent2:#023047;--card:#fff;--on-navy:#2b2100}
+[data-theme="dark"]{--navy:#0a0f18;--ink:#e8edf5;--paper:#121a26;--line:#2a3548;--accent:#ff5a7a;--accent2:#ffd24a;--card:#1a2433;--on-navy:#fff}
+[data-theme="dark"] input,[data-theme="dark"] select,[data-theme="dark"] textarea,[data-theme="dark"] .shapes button{background:#121a26;color:#e8edf5}
+[data-theme="dark"] .shapes button.on{background:#2a1d28}
+[data-theme="dark"] .sheetwrap{background:#0a0f18}
+.brand{display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none}
+.brand img{height:38px;width:auto;border-radius:8px;display:block}
+.mark{width:38px;height:38px;border-radius:10px;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:800}
+.themes{display:flex;gap:6px;align-items:center;margin-inline-start:14px}
+.themes button{width:20px;height:20px;border-radius:50%;border:2px solid #fff8;cursor:pointer;padding:0}
+.themes button.on{outline:2px solid var(--accent2);outline-offset:2px}
+header{color:var(--on-navy)}header a{color:var(--on-navy)}
+.hero{color:var(--on-navy)}
+footer{color:var(--on-navy);background:var(--navy)}
+*{box-sizing:border-box}
+body{margin:0;font-family:Cairo,Tahoma,sans-serif;background:var(--paper);color:var(--ink);line-height:1.7}
+header{background:var(--navy);color:#fff;gap:10px;flex-wrap:wrap;display:flex;justify-content:space-between;align-items:center;padding:12px 20px;position:sticky;top:0;z-index:5}
+header b{font-size:20px}
+header a{text-decoration:none;margin-inline-start:16px;font-size:14px}
+.hero{background:var(--navy);padding:40px 20px 60px;text-align:center}
+.hero h1{font-size:clamp(24px,5vw,40px);margin:0 0 10px;font-weight:800}
+.hero p{margin:0;opacity:.8}
+.steps{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+.steps span{background:#ffffff22;padding:6px 14px;border-radius:99px;font-size:14px}
+main{max-width:1000px;margin:-30px auto 40px;padding:0 16px;display:grid;gap:18px;grid-template-columns:1fr 1fr}
+@media(max-width:800px){main{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.card h2{margin:0 0 14px;font-size:20px}
+label{display:block;font-weight:600;margin:12px 0 4px;font-size:14px}
+input,select,textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff}
+.row{display:flex;gap:10px}.row>*{flex:1}
+.shapes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.shapes button{padding:12px 6px;border:2px solid var(--line);border-radius:12px;background:#fff;font:inherit;cursor:pointer}
+.shapes button.on{border-color:var(--accent);background:#fff0f3}
+.btn{display:inline-block;width:100%;padding:13px;border:0;border-radius:12px;background:var(--accent);color:#fff;font:inherit;font-weight:800;cursor:pointer;text-align:center;text-decoration:none;margin-top:14px}
+.btn.alt{background:#25d366}
+.drop{border:2px dashed var(--line);border-radius:12px;padding:18px;text-align:center;cursor:pointer;color:#667}
+.sheetwrap{background:#e9edf3;border-radius:12px;padding:14px;display:flex;justify-content:center}
+#sheet{background:#fff;width:100%;max-width:340px;aspect-ratio:210/297;position:relative;box-shadow:0 4px 18px #0002}
+#sheet svg{width:100%;height:100%;display:block}
+.info{font-size:13px;color:#556;margin-top:10px}
+.price{font-size:22px;font-weight:800;color:var(--accent)}
+footer{padding:26px 20px;text-align:center;font-size:14px}
+footer a{color:var(--accent2)}
+[data-theme="sun"] footer a{color:var(--accent)}
+.hidden{display:none}
+/* ===== حماية المعاينة ===== */
+#sheet{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#sheet::after{content:"";position:absolute;inset:0;z-index:2}
+#sheet img,#sheet svg{pointer-events:none;-webkit-user-drag:none}
+#sheet.blurred svg{filter:blur(22px)}
+#sheet.blurred::before{content:"المعاينة محمية 🔒\Aارجع للصفحة لعرضها";white-space:pre;position:absolute;inset:0;z-index:3;display:grid;place-items:center;text-align:center;font-weight:800;color:#121f34;background:#ffffffcc}
+.lock{font-size:12px;color:var(--accent);font-weight:600;margin-top:6px}
+.infobox ul{margin:0;padding-inline-start:20px}
+.infobox li{margin:6px 0;font-size:14px}
+@media print{#sheet,.sheetwrap{display:none!important}body::before{content:"الطباعة غير متاحة لهذه الصفحة";display:block;padding:30px;text-align:center}}
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="#"><span id="logoBox"></span><b id="brandName"></b></a>
+  <nav style="display:flex;align-items:center"><a href="#builder">صمّم ستيكراتك</a><a href="#how">شلون نشتغل؟</a><span class="themes" id="themes" title="مود الألوان"></span></nav>
+</header>
+
+<section class="hero">
+  <h1>صمّم ستيكرك ← شوفه شلون يتصفّط ← اختار الكمية ← استلم الطلب</h1>
+  <p id="tagline"></p>
+  <div class="steps"><span>1 صمّم</span><span>2 المعاينة</span><span>3 الكمية</span><span>4 التوصيل</span></div>
+</section>
+
+<main id="builder">
+  <!-- ===== العمود الأول: الإعدادات ===== -->
+  <div class="card">
+    <h2>صمّم ستيكرك</h2>
+    <label>شنو شكل الستيكر؟</label>
+    <div class="shapes">
+      <button class="on" data-shape="circle">دائري</button>
+      <button data-shape="rect">مستطيل</button>
+      <button data-shape="custom">شكل مخصص</button>
+    </div>
+
+    <div class="row">
+      <div><label id="wLabel">القطر (سم)</label><input id="w" type="number" value="5" min="1" max="20" step="0.5"></div>
+      <div id="hBox" class="hidden"><label>الارتفاع (سم)</label><input id="h" type="number" value="5" min="1" max="28" step="0.5"></div>
+    </div>
+
+    <label>اكتب فكرتك وكل التفاصيل (للتصميم بالذكاء الاصطناعي)</label>
+    <textarea id="idea" rows="4" maxlength="1000" placeholder="شنو تريد بالرسمة، والكتابة اللي تريدها على الستيكر بالضبط، الألوان، نوع الخط، مكان الكتابة…"></textarea>
+    <div class="row">
+      <div><select id="style">
+        <option value="cute cartoon sticker">كرتوني لطيف</option>
+        <option value="minimal flat vector sticker">بسيط ومسطّح</option>
+        <option value="realistic detailed sticker">واقعي</option>
+        <option value="retro vintage sticker">كلاسيكي</option>
+        <option value="elegant logo-style sticker">شعار أنيق</option>
+      </select></div>
+      <div><button class="btn" id="gen" style="margin-top:0;padding:10px">ولّد التصميم</button></div>
+    </div>
+    <p class="info" id="genStatus"></p>
+
+    <label>أو: عندي تصميم جاهز</label>
+    <div class="drop" id="drop">اضغط لرفع صورة (PNG / JPG)</div>
+    <input id="file" type="file" accept="image/*" class="hidden">
+
+    <label>ملاحظات للتصميم (اختياري)</label>
+    <textarea id="notes" rows="3" maxlength="1000" placeholder="الألوان، الكتابة، أي تفاصيل..."></textarea>
+
+    <label>الكمية (عدد الأوراق A4)</label>
+    <input id="sheets" type="number" value="1" min="1">
+  </div>
+
+  <!-- ===== العمود الثاني: المعاينة ===== -->
+  <div class="card">
+    <h2>المعاينة</h2>
+    <div class="sheetwrap"><div id="sheet"></div></div>
+    <p class="info" id="info">ارفع تصميمك حتى تشوف المعاينة</p>
+    <div class="info">الهامش 3 ملم من كل جهة · المسافة بين الستيكرات 2 ملم</div>
+    <div class="lock" id="lockNote"></div>
+    <div>السعر: <span class="price" id="price">—</span></div>
+  </div>
+
+  <div class="card infobox" style="grid-column:1/-1">
+    <h2>معلومات مهمة قبل الطلب</h2>
+    <ul id="infoList"></ul>
+    <p class="info" id="infoHours"></p>
+  </div>
+
+  <!-- ===== التوصيل ===== -->
+  <div class="card" style="grid-column:1/-1">
+    <h2>معلومات التوصيل</h2>
+    <div class="row">
+      <div><label>الاسم</label><input id="name"></div>
+      <div><label>رقم الهاتف</label><input id="phone" inputmode="tel"></div>
+    </div>
+    <label>العنوان</label><input id="addr" placeholder="المحافظة، المنطقة، أقرب نقطة دالة">
+    <a class="btn alt" id="order" href="#">أرسل الطلب على واتساب</a>
+  </div>
+
+  <div class="card" id="how" style="grid-column:1/-1">
+    <h2>شلون نشتغل؟</h2>
+    <p>ترفع تصميمك وتحدد القياس، نرتبه على ورقة A4 تلقائياً، تختار الكمية، وتبعث الطلب واتساب. نطبع ونوصلك.</p>
+  </div>
+</main>
+
+<footer>
+  <p id="fAddr" style="white-space:pre-line"></p>
+  <p id="fHours"></p>
+  <p><a id="fPhone"></a> · <a id="fWa">واتساب</a></p>
+  <p id="fCopy"></p>
+</footer>
+
+<script>
+/* ===== إعدادات سهلة التعديل ===== */
+const CONFIG = {
+  /* ---- معلومات المطبعة (غيّرها هنا فقط) ---- */
+  name: "مطبعة سجاد الربيعي",         // اسم المطبعة
+  tagline: "أجود الخامات بأنسب الأسعار",
+  logo: "logo.png",            // ضع ملف اللوگو بنفس المجلد (PNG/SVG) أو اتركه "" لشعار حرف تلقائي
+  address: "الفرع الأول: العراق، البصرة، أبي الخصيب، حمدان\nالفرع الثاني: العراق، البصرة، أبي الخصيب، البهادرية",  // العنوان (\n = سطر جديد)
+  hours: "السبت – الخميس، 10 صباحاً – 12 مساءً",
+  phone: "07741241988",        // الهاتف المحلي
+  whatsapp: "9647741241988",   // رقم الواتساب بصيغة دولية بدون + أو أصفار
+  watermark: true,             // علامة مائية على المعاينة
+  watermarkText: "",           // اتركه فارغاً لاستخدام اسم المطبعة
+  protect: true,               // تفعيل حماية المعاينة (الموضحة بالأسفل)
+  infoItems: [                 // المعلومات التوضيحية للزبون (عدّل أو أضف أسطر)
+    "المعاينة عليها علامة مائية للحماية، والطباعة النهائية تكون بدونها.",
+    "ألوان الشاشة ممكن تختلف قليلاً عن الطباعة الفعلية.",
+    "للحصول على أفضل جودة، ارفع صورة عالية الدقة (PNG بخلفية شفافة أو بيضاء).",
+    "نرتب الستيكرات على ورقة A4 بهامش 3 ملم من كل جهة و2 ملم بين كل ستيكر.",
+    "التصميم المولّد بالذكاء الاصطناعي راجعه جيداً، خصوصاً الكتابة العربية، قبل إرسال الطلب.",
+    "بعد الضغط على «أرسل الطلب على واتساب» تفتح رسالة جاهزة، ويصلنا تصميمك وتفاصيل الطلب حتى نجهزه، ويتأكد الطلب بعد ردنا عليك.",
+  ],
+  telegramEndpoint: "/api/telegram", // يرسل الطلب والتصميم لتلكرام المطبعة بشكل مخفي
+  defaultTheme: "navy",        // المود الافتراضي
+  themes: {navy:"#121f34",ocean:"#1d9bd1",forest:"#1f3d2b",royal:"#ff4fa3",sun:"#ffb703",dark:"#0a0f18"},
+  aiEndpoint: "/api/generate", // رابط دالة السيرفر اللي تولّد الصورة
+  pricePerSheet: 3000,         // سعر ورقة A4 بالدينار (غيّره)
+  currency: "د.ع",
+  margin: 3,                   // هامش بالملم
+  gap: 2                       // مسافة بين الستيكرات بالملم
+};
+
+const A4 = {w:210, h:297};
+let shape = "circle", imgData = null;
+const $ = id => document.getElementById(id);
+
+/* ===== تطبيق معلومات المطبعة والمودات ===== */
+function applyBrand(){
+  document.title=CONFIG.name+" | طباعة ستيكرات على قياسك";
+  $("brandName").textContent=CONFIG.name;
+  $("tagline").textContent=CONFIG.name+"، "+CONFIG.tagline;
+  $("fAddr").textContent=CONFIG.address;
+  $("fHours").textContent="أوقات العمل: "+CONFIG.hours;
+  $("fPhone").textContent=CONFIG.phone; $("fPhone").href="tel:"+CONFIG.phone;
+  $("fWa").href="https://wa.me/"+CONFIG.whatsapp;
+  $("fCopy").textContent=CONFIG.name+" © "+new Date().getFullYear();
+  const box=$("logoBox"), mark=()=>{box.innerHTML='<span class="mark">'+CONFIG.name.trim().charAt(0)+'</span>'};
+  if(CONFIG.logo){const im=new Image();im.alt=CONFIG.name;im.onload=()=>{box.innerHTML="";box.appendChild(im)};im.onerror=mark;im.src=CONFIG.logo;mark();}else mark();
+}
+function setTheme(t){
+  document.documentElement.setAttribute("data-theme",t);
+  try{localStorage.setItem("theme",t)}catch(e){}
+  document.querySelectorAll("#themes button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));
+}
+Object.entries(CONFIG.themes).forEach(([t,c])=>{
+  const b=document.createElement("button");b.dataset.t=t;b.style.background=c;b.title=t;
+  b.onclick=()=>setTheme(t);$("themes").appendChild(b);
+});
+applyBrand();
+(function(){let t=CONFIG.defaultTheme;try{t=localStorage.getItem("theme")||t}catch(e){}setTheme(CONFIG.themes[t]?t:CONFIG.defaultTheme)})();
+
+document.querySelectorAll(".shapes button").forEach(b=>{
+  b.onclick=()=>{
+    document.querySelectorAll(".shapes button").forEach(x=>x.classList.remove("on"));
+    b.classList.add("on"); shape=b.dataset.shape;
+    $("hBox").classList.toggle("hidden", shape==="circle");
+    $("wLabel").textContent = shape==="circle" ? "القطر (سم)" : "العرض (سم)";
+    render();
+  };
+});
+$("drop").onclick=()=>$("file").click();
+$("file").onchange=e=>{
+  const f=e.target.files[0]; if(!f) return;
+  const r=new FileReader();
+  r.onload=()=>{imgData=r.result;$("drop").textContent="✓ "+f.name;render();};
+  r.readAsDataURL(f);
+};
+["w","h","sheets","notes","name","phone","addr"].forEach(i=>$(i).oninput=render);
+
+/* ===== توليد التصميم بالذكاء الاصطناعي ===== */
+$("gen").onclick=async()=>{
+  const idea=$("idea").value.trim();
+  const st=$("genStatus"), btn=$("gen");
+  if(idea.length<5){st.textContent="اكتب فكرتك بتفاصيل أكثر.";return;}
+  const shapeAr={circle:"circular",rect:"rectangular",custom:"die-cut with white border"}[shape];
+  const prompt=`${$("style").value}, ${shapeAr} sticker design, centered on plain white background, high quality print-ready, no mockup. Client details (keep any text exactly as written): ${idea}`;
+  btn.disabled=true; st.textContent="جاري توليد التصميم... (10-30 ثانية)";
+  try{
+    const res=await fetch(CONFIG.aiEndpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({prompt})});
+    if(!res.ok) throw new Error(await res.text());
+    const data=await res.json();
+    imgData=data.image;           // data URL أو رابط
+    $("drop").textContent="✓ تصميم مولّد بالذكاء الاصطناعي";
+    st.textContent="تم! إذا ما عجبك عدّل الوصف وولّد مرة ثانية.";
+    render();
+  }catch(e){
+    let why=String(e.message||e);
+    if(location.protocol==="file:") why="الموقع مفتوح من الجهاز، لازم يكون منشور على Vercel.";
+    else if(/Failed to fetch|NetworkError|Load failed/i.test(why)) why="ما وصل للسيرفر. تأكد إنك فاتح رابط موقعك المنشور على Vercel (مو الملف من الجهاز ولا معاينة)، وإن api/generate.js مرفوع.";
+    else if(/NOT_FOUND|404|<html/i.test(why)) why="ملف api/generate.js غير موجود بالمشروع المنشور.";
+    else if(/NO_KEY/.test(why)) why="مفتاح OPENAI_API_KEY غير مضاف بـ Vercel.";
+    else if(/billing|quota|insufficient/i.test(why)) why="رصيد OpenAI منتهي أو الفوترة غير مفعلة.";
+    else if(/verif|organization|access|model/i.test(why)) why="حسابك على OpenAI ما عنده صلاحية الموديل (يحتاج تحقق من المنظمة).";
+    else why=why.slice(0,160);
+    st.textContent="تعذّر التوليد: "+why;
+    console.error(e);
+  }finally{btn.disabled=false;}
+};
+
+function render(){
+  const w=parseFloat($("w").value)*10||0;
+  const h=(shape==="circle"?w:parseFloat($("h").value)*10)||0;
+  const sheets=Math.max(1,parseInt($("sheets").value)||1);
+  const usableW=A4.w-2*CONFIG.margin, usableH=A4.h-2*CONFIG.margin;
+  const cols=Math.floor((usableW+CONFIG.gap)/(w+CONFIG.gap));
+  const rows=Math.floor((usableH+CONFIG.gap)/(h+CONFIG.gap));
+  const per=(cols>0&&rows>0)?cols*rows:0;
+
+  let svg=`<svg viewBox="0 0 ${A4.w} ${A4.h}" xmlns="http://www.w3.org/2000/svg">
+  <defs><clipPath id="c"><rect width="${w}" height="${h}" rx="${shape==="circle"?w/2:shape==="custom"?3:1.5}"/></clipPath></defs>
+  <rect x="${CONFIG.margin}" y="${CONFIG.margin}" width="${usableW}" height="${usableH}" fill="none" stroke="#ccd" stroke-dasharray="2"/>`;
+  if(per>0 && imgData){
+    const gw=cols*w+(cols-1)*CONFIG.gap, gh=rows*h+(rows-1)*CONFIG.gap;
+    const x0=(A4.w-gw)/2, y0=(A4.h-gh)/2;
+    for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){
+      const x=x0+c*(w+CONFIG.gap), y=y0+r*(h+CONFIG.gap);
+      svg+=`<g transform="translate(${x} ${y})"><g clip-path="url(#c)">
+      <image href="${imgData}" width="${w}" height="${h}" preserveAspectRatio="xMidYMid ${shape==="custom"?"meet":"slice"}"/></g>
+      <rect width="${w}" height="${h}" rx="${shape==="circle"?w/2:shape==="custom"?3:1.5}" fill="none" stroke="#0003" stroke-width=".3"/></g>`;
+    }
+  }
+  if(CONFIG.watermark && imgData){
+    const t=(CONFIG.watermarkText||CONFIG.name).replace(/[<>&]/g,"");
+    svg+=`<defs><pattern id="wm" width="64" height="34" patternUnits="userSpaceOnUse" patternTransform="rotate(-30)"><text x="2" y="18" font-size="7" font-weight="800" font-family="Cairo,Tahoma,sans-serif" fill="#fff" fill-opacity=".45" stroke="#000" stroke-opacity=".35" stroke-width=".25" paint-order="stroke">${t}</text></pattern></defs><rect width="${A4.w}" height="${A4.h}" fill="url(#wm)"/>`;
+  }
+  svg+="</svg>";
+  $("sheet").innerHTML=svg;
+
+  if(!imgData) $("info").textContent="ارفع تصميمك حتى تشوف المعاينة";
+  else if(per===0) $("info").textContent="القياس أكبر من ورقة A4";
+  else $("info").textContent=`${per} ستيكر بالورقة (${cols}×${rows}) · المجموع ${per*sheets} ستيكر`;
+
+  const total=CONFIG.pricePerSheet*sheets;
+  $("price").textContent=per? total.toLocaleString("en")+" "+CONFIG.currency : "—";
+
+  const msg=`طلب جديد - ${CONFIG.name}
+الشكل: ${{circle:"دائري",rect:"مستطيل",custom:"مخصص"}[shape]}
+القياس: ${w/10}×${h/10} سم
+عدد الأوراق: ${sheets} (${per*sheets} ستيكر)
+السعر: ${total.toLocaleString("en")} ${CONFIG.currency}
+ملاحظات: ${$("notes").value||"-"}
+الاسم: ${$("name").value}
+الهاتف: ${$("phone").value}
+العنوان: ${$("addr").value}`;
+  window.lastMsg=msg;
+  $("order").href=`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`;
+}
+render();
+
+/* ===== إرسال الطلب والتصميم لتلكرام المطبعة (مخفي عن الزبون) ===== */
+const loadImg=src=>new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=src});
+async function shrink(dataUrl,max){
+  const im=await loadImg(dataUrl),k=Math.min(1,max/Math.max(im.width,im.height));
+  const c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);
+  c.getContext("2d").drawImage(im,0,0,c.width,c.height);
+  let out=c.toDataURL("image/png"); if(out.length>1.2e6) out=c.toDataURL("image/jpeg",.85); return out;
+}
+async function sheetImage(){
+  let svg=$("sheet").innerHTML
+    .replace(/<rect[^>]*fill="url\(#wm\)"[^>]*>(<\/rect>)?/,"")      // بدون العلامة المائية
+    .replace(/<rect[^>]*stroke-dasharray[^>]*>(<\/rect>)?/,"");        // بدون إطار الهامش
+  const url=URL.createObjectURL(new Blob([svg],{type:"image/svg+xml"}));
+  try{
+    const im=await loadImg(url);
+    // نبدأ بجودة 300dpi ونصغّر تلقائياً إذا الحجم كبير على السيرفر
+    for(const [w,h,q] of [[2480,3508,.88],[2480,3508,.75],[1860,2631,.85],[1240,1754,.85]]){
+      const c=document.createElement("canvas");c.width=w;c.height=h;
+      const g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,w,h);g.drawImage(im,0,0,w,h);
+      const out=c.toDataURL("image/jpeg",q);
+      if(out.length<2.2e6) return out;
+    }
+    throw new Error("sheet too large");
+  }finally{URL.revokeObjectURL(url)}
+}
+let sending=false;
+async function sendToTelegram(){
+  if(sending||!CONFIG.telegramEndpoint) return; sending=true;
+  try{
+    const body={text:(window.lastMsg||"")+($("idea").value.trim()?"\nوصف الذكاء الاصطناعي: "+$("idea").value.trim():"")};
+    if(imgData){
+      try{body.sheet=await sheetImage()}catch(e){}
+      try{body.original=await shrink(imgData,1600)}catch(e){}
+    }
+    await fetch(CONFIG.telegramEndpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
+  }catch(e){console.error(e)}
+  finally{setTimeout(()=>sending=false,5000)}
+}
+$("order").target="_blank"; $("order").rel="noopener";
+$("order").addEventListener("click",sendToTelegram);
+
+/* ===== المعلومات التوضيحية ===== */
+CONFIG.infoItems.forEach(t=>{const li=document.createElement("li");li.textContent=t;$("infoList").appendChild(li)});
+$("infoHours").textContent="أوقات العمل: "+CONFIG.hours+" · للاستفسار: "+CONFIG.phone;
+
+/* ===== حماية المعاينة (ردع، وليست حماية مطلقة) ===== */
+if(CONFIG.protect){
+  const sh=$("sheet");
+  $("lockNote").textContent="🔒 المعاينة محمية: النسخ والتصوير والطباعة غير متاحين.";
+  const hide=()=>sh.classList.add("blurred"), show=()=>sh.classList.remove("blurred");
+  ["contextmenu","dragstart","copy","cut","selectstart"].forEach(ev=>sh.addEventListener(ev,e=>e.preventDefault()));
+  document.addEventListener("visibilitychange",()=>document.hidden?hide():show());
+  window.addEventListener("blur",hide); window.addEventListener("focus",show);
+  document.addEventListener("keyup",e=>{
+    if(e.key==="PrintScreen"){hide();try{navigator.clipboard.writeText("")}catch(_){}setTimeout(show,1500);}
+  });
+  document.addEventListener("keydown",e=>{
+    const k=(e.key||"").toLowerCase();
+    if((e.ctrlKey||e.metaKey)&&["p","s"].includes(k)){e.preventDefault();hide();setTimeout(show,800);}
+    if(e.metaKey&&e.shiftKey&&["3","4","5"].includes(k)){hide();setTimeout(show,2000);}
+  });
+}
+</script>
+</body>
+</html>
